@@ -70,6 +70,3 @@ For example, one recorded A* experiment reported the same path cost as Dijkstra 
 - Explore numerical stability and train/test splits.
 - Derive and implement a small neural network after establishing the mathematical prerequisites.
 
-## Development notes
-
-The original learning history is retained in Git and in the evidence log. The repository organisation, documentation, small demo fixes and initial automated tests were assisted by ChatGPT. The search and regression experiments remain the original learning work, rather than being replaced with a generated library.
