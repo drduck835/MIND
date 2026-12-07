@@ -63,28 +63,31 @@ def calculate_mse(w, b):
 #       print("learning rate is", learning_rate)'''
     
 
-#gradient training
+if __name__ == "__main__":
+    print("Initial MSE:", calculate_mse(w, b))
+    #gradient training
 
-for i in range(1000):   
-  total_gradient_w = 0
-  total_gradient_b = 0
-  
-  for x_value, y_value in zip(x, y):
-      prediction = w * x_value + b
-      error = prediction - y_value
-      contribution_w = 2 * error * x_value
-      contribution_b = 2 * error
-      total_gradient_b += contribution_b
-      total_gradient_w += contribution_w
+    for i in range(1000):   
+      total_gradient_w = 0
+      total_gradient_b = 0
+      
+      for x_value, y_value in zip(x, y):
+          prediction = w * x_value + b
+          error = prediction - y_value
+          contribution_w = 2 * error * x_value
+          contribution_b = 2 * error
+          total_gradient_b += contribution_b
+          total_gradient_w += contribution_w
 
-  gradient_w = total_gradient_w / len(x)
-  gradient_b = total_gradient_b / len(x)
+      gradient_w = total_gradient_w / len(x)
+      gradient_b = total_gradient_b / len(x)
 
-  w = w - learning_rate * gradient_w
-  b = b - learning_rate * gradient_b
+      w = w - learning_rate * gradient_w
+      b = b - learning_rate * gradient_b
 
-  if i % 100 == 0:
-      print("STEP IS: ", i)
-      print("W is: ", w)
-      print("B is: ", b)
-      print("MSE is: ", calculate_mse(w, b))
+      if i % 100 == 0:
+          print("STEP IS: ", i)
+          print("W is: ", w)
+          print("B is: ", b)
+          print("MSE is: ", calculate_mse(w, b))
+    print("Final MSE:", calculate_mse(w, b))

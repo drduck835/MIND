@@ -16,6 +16,8 @@ def evaluate_predictions(y, predictions, threshold):
       raise ValueError("Lists must be equal length")
     if len(y) == 0:
         raise ValueError("Lists must contain items")
+    if any(label not in (0, 1) for label in y):
+        raise ValueError("Labels must be binary (0 or 1)")
     for i in predictions:
         if 0 > i or 1 < i:
             raise ValueError("prediction not in accepted range")
@@ -65,60 +67,38 @@ def calculate_bce(w, b):
         losses.append(loss)
     return sum(losses) / len(losses)
 
-initial_loss = calculate_bce(w, b)
 
-## training weight and bias loop
-for epoch in range(100):
-    total_gradient_b = 0
-    total_gradient_w = 0
-    for x_value, y_value in zip(x, y):
-      z = w * x_value + b
-      probability = sigmoid(z)
-      error = probability - y_value
-      contribution_w = error * x_value
-      contribution_b = error
-      total_gradient_w += contribution_w
-      total_gradient_b += contribution_b
+if __name__ == "__main__":
+    original_w, original_b = w, b
+    initial_loss = calculate_bce(w, b)
 
-    gradient_w = total_gradient_w / len(y)
-    gradient_b = total_gradient_b / len(y)
-    w = w - learning_rate * gradient_w
-    b = b - learning_rate * gradient_b
+    ## training weight and bias loop
+    for epoch in range(100):
+        total_gradient_b = 0
+        total_gradient_w = 0
+        for x_value, y_value in zip(x, y):
+          z = w * x_value + b
+          probability = sigmoid(z)
+          error = probability - y_value
+          contribution_w = error * x_value
+          contribution_b = error
+          total_gradient_w += contribution_w
+          total_gradient_b += contribution_b
 
-final_loss = calculate_bce(w, b)
+        gradient_w = total_gradient_w / len(y)
+        gradient_b = total_gradient_b / len(y)
+        w = w - learning_rate * gradient_w
+        b = b - learning_rate * gradient_b
 
-print("Initial loss:", initial_loss)
-print("Final loss:", final_loss)
-print("Final w:", w)
-print("Final b:", b)
+    final_loss = calculate_bce(w, b)
 
+    print("Initial loss:", initial_loss)
+    print("Final loss:", final_loss)
+    print("Final w:", w)
+    print("Final b:", b)
 
-"""old accuracy loop
-# correct = 0
-# for x_value, y_value in zip(x, y):
-#     prediction = predict_class(x_value)
-#     if prediction == y_value:
-#         correct += 1
-#     print("hours are: ", x_value)
-#     print("prediction is: ", prediction)
-#     print("actual is: ", y_value)
-
-# accuracy = correct / len(y) * 100
-# print("accuracy is: ",accuracy)"""
-
-
-#calculating predictions
-predictions = []
-for x_value in x:
-    predictions.append(predict_probability(x_value))
-
-
-original_w = w
-original_b = b
-
-print(evaluate_predictions([0, 2], [0.2, 0.8], 0.5))
-
-print("orignial w was:", original_w , "   new w is: ", w)
-print("orignial b was:", original_b , "   new b is: ", b)
-
-
+    predictions = [predict_probability(x_value) for x_value in x]
+    evaluation, accuracy = evaluate_predictions(y, predictions, threshold)
+    print("Training accuracy (%):", accuracy)
+    print("Original w:", original_w, "Final w:", w)
+    print("Original b:", original_b, "Final b:", b)

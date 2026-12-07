@@ -17,7 +17,7 @@ valid_directions = {"w", "a", "s", "d"}
 
 
 #functions
-def render():
+def render(path=()):
    for row in range(rows):
       for col in range(cols):
          coords = (row,col)
@@ -66,14 +66,7 @@ def neighbours(position):
 
 
 
-# TESTS
-assert move((2, 3), "a") == (2, 2)
-assert move((2, 2), "a") == (2, 2)
-assert move((0, 2), "w") == (0, 2)
-assert move((2, 3), "x") == (2, 3)
-assert move((0, 1), "a") == target
-
-
+# Original search experiments are retained below as commented learning code.
 
 ## BFS
 # order = []
@@ -226,3 +219,12 @@ assert move((0, 1), "a") == target
 # print("Path length:", len(path) - 1)
 # print("Nodes explored:", len(order))
 # render()
+
+
+if __name__ == "__main__":
+    assert move((2, 3), "a") == (2, 2)
+    assert move((2, 2), "a") == (2, 2)
+    assert move((0, 2), "w") == (0, 2)
+    assert move((2, 3), "x") == (2, 3)
+    assert move((0, 1), "a") == target
+    render()
