@@ -68,5 +68,5 @@ For example, one recorded A* experiment reported the same path cost as Dijkstra 
 - Refactor the historical search experiments into callable functions; handle unreachable goals and test path optimality.
 - Separate regression training from prediction and evaluation, using explicit parameters rather than global state.
 - Explore numerical stability and train/test splits.
-- Derive and implement a small neural network after establishing the mathematical prerequisites.
+- Derive and implement a small neural network after establishing the mathematical prerequisite.
 
